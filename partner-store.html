@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الشركة - esey shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="public/images/img.jpg">
+    <style>
+        /* Partner Store Enhanced Styles */
+        .store-hero {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+            color: white;
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .store-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        
+        .store-hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .store-logo-wrapper {
+            flex-shrink: 0;
+        }
+        
+        .store-logo-large {
+            width: 140px;
+            height: 140px;
+            background: white;
+            border-radius: 24px;
+            padding: 16px;
+            object-fit: contain;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .store-details {
+            flex: 1;
+            min-width: 280px;
+        }
+        
+        .store-name {
+            font-size: 42px;
+            font-weight: 900;
+            margin: 0 0 12px 0;
+            line-height: 1.2;
+        }
+        
+        .store-description {
+            font-size: 18px;
+            opacity: 0.9;
+            margin: 0 0 24px 0;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+        
+        .store-contact-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .contact-btn i {
+            font-size: 20px;
+        }
+        
+        .contact-btn.whatsapp {
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: white;
+        }
+        
+        .contact-btn.whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        }
+        
+        .contact-btn.phone {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+        }
+        
+        .contact-btn.phone:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+        }
+        
+        .contact-btn.facebook {
+            background: linear-gradient(135deg, #1877f2 0%, #0c5dc7 100%);
+            color: white;
+        }
+        
+        .contact-btn.facebook:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(24, 119, 242, 0.4);
+        }
+        
+        .contact-btn.instagram {
+            background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+        }
+        
+        .contact-btn.instagram:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(220, 39, 67, 0.4);
+        }
+        
+        .store-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+        
+        .store-stat {
+            text-align: center;
+        }
+        
+        .store-stat-value {
+            font-size: 36px;
+            font-weight: 800;
+            display: block;
+            line-height: 1;
+        }
+        
+        .store-stat-label {
+            font-size: 14px;
+            opacity: 0.75;
+            margin-top: 6px;
+        }
+        
+        /* Products Section */
+        .products-section {
+            padding: 60px 0;
+            background: #f8fafc;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0 0 12px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .section-title h2 i {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+        
+        .section-title p {
+            color: #64748b;
+            font-size: 16px;
+            margin: 0;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            border-color: #2563eb;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #f1f5f9;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-info h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 10px 0;
+            line-height: 1.4;
+        }
+        
+        .product-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+        
+        .product-views {
+            color: #94a3b8;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .empty-products {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+            border-radius: 20px;
+        }
+        
+        .empty-products i {
+            font-size: 80px;
+            color: #e2e8f0;
+            margin-bottom: 24px;
+        }
+        
+        .empty-products h3 {
+            font-size: 24px;
+            color: #475569;
+            margin: 0 0 10px 0;
+        }
+        
+        .empty-products p {
+            color: #94a3b8;
+            margin: 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .store-hero {
+                padding: 40px 0;
+            }
+            
+            .store-hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .store-name {
+                font-size: 32px;
+            }
+            
+            .store-description {
+                font-size: 16px;
+            }
+            
+            .store-contact-buttons {
+                justify-content: center;
+            }
+            
+            .store-stats {
+                justify-content: center;
+            }
+            
+            .contact-btn {
+                padding: 12px 18px;
+                font-size: 14px;
+            }
+            
+            .contact-btn span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="public/images/img.jpg" alt="esey shop">
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                    <a href="our-products.html" class="nav-link">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>منتجاتنا</span>
+                    </a>
+                    <a href="free-market.html" class="nav-link">
+                        <i class="fas fa-store"></i>
+                        <span>السوق الحر</span>
+                    </a>
+                    <a href="partners.html" class="nav-link active">
+                        <i class="fas fa-handshake"></i>
+                        <span>الشركات</span>
+                    </a>
+                </nav>
+                <div class="header-actions">
+                    <a href="cart.html" class="btn-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                    <a href="profile.html" class="btn-icon" id="profileBtn">
+                        <i class="fas fa-user"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="store-hero" id="storeHeader">
+        <div class="container">
+            <div class="store-hero-content" id="storeHeroContent">
+                <!-- Loaded by JS -->
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-box"></i> منتجات المتجر</h2>
+                <p>تصفح جميع المنتجات المتوفرة</p>
+            </div>
+            <div class="products-grid" id="storeProducts">
+                <!-- Products loaded by JS -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="public/images/img.jpg" alt="esey shop" class="footer-logo">
+                    <p>متجرك الإلكتروني الأول في الأردن</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <a href="our-products.html"><i class="fas fa-angle-left"></i> منتجاتنا</a>
+                    <a href="free-market.html"><i class="fas fa-angle-left"></i> السوق الحر</a>
+                    <a href="partners.html"><i class="fas fa-angle-left"></i> الشركات</a>
+                </div>
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <p><i class="fas fa-envelope"></i> info@eseyshop.jo</p>
+                    <p><i class="fas fa-phone"></i> +962 XX XXX XXXX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 esey shop - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        // Partner Store Page JavaScript - Enhanced
+        
+        function loadPartnerStore() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const partnerId = parseInt(urlParams.get('id'));
+            
+            if (!partnerId) {
+                window.location.href = 'partners.html';
+                return;
+            }
+            
+            const partners = JSON.parse(localStorage.getItem('partners') || '[]');
+            const partner = partners.find(p => p.id === partnerId);
+            
+            if (!partner) {
+                alert('الشركة غير موجودة');
+                window.location.href = 'partners.html';
+                return;
+            }
+            
+            // Update page title
+            document.title = `${partner.name} - esey shop`;
+            
+            // Calculate stats
+            const products = JSON.parse(localStorage.getItem('userProducts') || '[]')
+                .filter(p => p.partner_id === partnerId && p.is_active);
+            const totalViews = products.reduce((sum, p) => sum + (p.views || 0), 0);
+            
+            // Build hero content
+            const heroContent = document.getElementById('storeHeroContent');
+            heroContent.innerHTML = `
+                <div class="store-logo-wrapper">
+                    <img src="${partner.logo_url || '/placeholder.svg?height=140&width=140'}" 
+                         alt="${partner.name}" 
+                         class="store-logo-large"
+                         onerror="this.src='/placeholder.svg?height=140&width=140'">
+                </div>
+                <div class="store-details">
+                    <h1 class="store-name">${partner.name}</h1>
+                    <p class="store-description">${partner.description || 'مرحباً بكم في متجرنا - نوفر لكم أفضل المنتجات بأفضل الأسعار'}</p>
+                    <div class="store-contact-buttons">
+                        ${partner.whatsapp ? `
+                            <a href="https://wa.me/${partner.whatsapp}" target="_blank" class="contact-btn whatsapp">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>تواصل عبر واتساب</span>
+                            </a>
+                        ` : ''}
+                        ${partner.phone ? `
+                            <a href="tel:${partner.phone}" class="contact-btn phone">
+                                <i class="fas fa-phone-alt"></i>
+                                <span>اتصل بنا</span>
+                            </a>
+                        ` : ''}
+                        ${partner.facebook ? `
+                            <a href="${partner.facebook}" target="_blank" class="contact-btn facebook">
+                                <i class="fab fa-facebook-f"></i>
+                                <span>فيسبوك</span>
+                            </a>
+                        ` : ''}
+                        ${partner.instagram ? `
+                            <a href="${partner.instagram}" target="_blank" class="contact-btn instagram">
+                                <i class="fab fa-instagram"></i>
+                                <span>إنستجرام</span>
+                            </a>
+                        ` : ''}
+                    </div>
+                    <div class="store-stats">
+                        <div class="store-stat">
+                            <span class="store-stat-value">${products.length}</span>
+                            <span class="store-stat-label">منتج متوفر</span>
+                        </div>
+                        <div class="store-stat">
+                            <span class="store-stat-value">${totalViews}</span>
+                            <span class="store-stat-label">مشاهدة</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Load products
+            loadStoreProducts(partnerId);
+        }
+        
+        function loadStoreProducts(partnerId) {
+            const userProducts = JSON.parse(localStorage.getItem('userProducts') || '[]');
+            const products = userProducts.filter(p => p.partner_id === partnerId && p.is_active);
+            
+            const grid = document.getElementById('storeProducts');
+            if (!grid) return;
+            
+            if (products.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-products">
+                        <i class="fas fa-box-open"></i>
+                        <h3>لا توجد منتجات حالياً</h3>
+                        <p>هذا المتجر لم يضف أي منتجات بعد</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = products.map(product => `
+                <div class="product-card" onclick="viewProduct(${product.id})">
+                    <img src="${product.image_url || '/placeholder.svg?height=220&width=280'}" 
+                         alt="${product.name}" 
+                         class="product-image"
+                         onerror="this.src='/placeholder.svg?height=220&width=280'">
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <div class="product-price">${product.price} دينار</div>
+                        <div class="product-views">
+                            <i class="fas fa-eye"></i> ${product.views || 0} مشاهدة
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function viewProduct(productId) {
+            window.location.href = `product.html?id=${productId}`;
+        }
+        
+        // Update cart badge
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const badge = document.getElementById('cartCount');
+            if (badge) badge.textContent = totalItems;
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPartnerStore();
+            updateCartBadge();
+        });
+    </script>
+</body>
+</html>

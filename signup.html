@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - esey shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Updated favicon -->
+    <link rel="icon" href="public\images\img.jpg">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="index.html" class="auth-logo">
+                    <!-- Updated logo path -->
+                    <img src="public\images\img.jpg" alt="esey shop">
+                </a>
+                <h2 data-lang-ar="إنشاء حساب جديد" data-lang-en="Create Account">إنشاء حساب جديد</h2>
+                <p data-lang-ar="انضم إلينا الآن" data-lang-en="Join us now">انضم إلينا الآن</p>
+            </div>
+            
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-user"></i>
+                        <span data-lang-ar="الاسم الكامل" data-lang-en="Full Name">الاسم الكامل</span>
+                    </label>
+                    <input type="text" id="signupName" required placeholder="أدخل اسمك الكامل">
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-envelope"></i>
+                        <span data-lang-ar="البريد الإلكتروني" data-lang-en="Email">البريد الإلكتروني</span>
+                    </label>
+                    <input type="email" id="signupEmail" required placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-phone"></i>
+                        <span data-lang-ar="رقم الهاتف" data-lang-en="Phone">رقم الهاتف</span>
+                    </label>
+                    <input type="tel" id="signupPhone" required placeholder="+962 XX XXX XXXX">
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-lock"></i>
+                        <span data-lang-ar="كلمة المرور" data-lang-en="Password">كلمة المرور</span>
+                    </label>
+                    <div class="password-input">
+                        <input type="password" id="signupPassword" required placeholder="أدخل كلمة المرور">
+                        <button type="button" class="toggle-password" onclick="togglePassword('signupPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-lock"></i>
+                        <span data-lang-ar="تأكيد كلمة المرور" data-lang-en="Confirm Password">تأكيد كلمة المرور</span>
+                    </label>
+                    <div class="password-input">
+                        <input type="password" id="signupConfirmPassword" required placeholder="أعد إدخال كلمة المرور">
+                        <button type="button" class="toggle-password" onclick="togglePassword('signupConfirmPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="signupError" class="error-message" style="display: none;"></div>
+                
+                <button type="submit" class="btn-auth">
+                    <span data-lang-ar="إنشاء الحساب" data-lang-en="Create Account">إنشاء الحساب</span>
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </form>
+
+            <div class="auth-divider">
+                <span data-lang-ar="أو" data-lang-en="OR">أو</span>
+            </div>
+
+            <div class="auth-switch">
+                <p data-lang-ar="لديك حساب بالفعل؟" data-lang-en="Already have account?">لديك حساب بالفعل؟</p>
+                <a href="login.html" class="link-primary">
+                    <span data-lang-ar="تسجيل الدخول" data-lang-en="Login">تسجيل الدخول</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="auth-background">
+            <div class="auth-bg-shape shape-1"></div>
+            <div class="auth-bg-shape shape-2"></div>
+            <div class="auth-bg-shape shape-3"></div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/language.js"></script>
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const phone = document.getElementById('signupPhone').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            const errorDiv = document.getElementById('signupError');
+            
+            errorDiv.style.display = 'none';
+            errorDiv.textContent = '';
+            
+            if (password !== confirmPassword) {
+                errorDiv.textContent = 'كلمات المرور غير متطابقة';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            if (password.length < 6) {
+                errorDiv.textContent = 'كلمة المرور يجب أن تكون 6 أحرف على الأقل';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            if (users.find(u => u.email === email)) {
+                errorDiv.textContent = 'البريد الإلكتروني مستخدم بالفعل';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                name,
+                email,
+                phone,
+                password,
+                profile_picture: null,
+                address: null,
+                governorate: null,
+                city: null,
+                isAdmin: false,
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            const userForSession = {...newUser};
+            delete userForSession.password;
+            localStorage.setItem('currentUser', JSON.stringify(userForSession));
+            
+            alert('تم إنشاء الحساب بنجاح!');
+            window.location.href = 'index.html';
+        });
+
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const btn = input.parentElement.querySelector('.toggle-password i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.classList.remove('fa-eye');
+                btn.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                btn.classList.remove('fa-eye-slash');
+                btn.classList.add('fa-eye');
+            }
+        }
+    </script>
+</body>
+</html>

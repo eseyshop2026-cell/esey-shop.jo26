@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المنتجات - Admin</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <img src="../public/images/img.jpg" alt="esey shop">
+            </div>
+            <nav class="admin-nav">
+                <a href="dashboard.html"><i class="fas fa-chart-pie"></i> لوحة التحكم</a>
+                <a href="products.html" class="active"><i class="fas fa-box-open"></i> المنتجات</a>
+                <a href="categories.html"><i class="fas fa-layer-group"></i> الأقسام</a>
+                <a href="partners.html"><i class="fas fa-building"></i> الشركات</a>
+                <a href="users.html"><i class="fas fa-users"></i> المستخدمين</a>
+                <a href="user-products.html"><i class="fas fa-store"></i> منتجات المستخدمين</a>
+                <a href="coupons.html"><i class="fas fa-ticket"></i> الكوبونات</a>
+                <a href="../index.html"><i class="fas fa-arrow-right-from-bracket"></i> العودة للموقع</a>
+            </nav>
+        </aside>
+        
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1><i class="fas fa-box-open"></i> إدارة المنتجات</h1>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+            </header>
+            
+            <!-- - Better add product form -->
+            <div class="form-section">
+                <h2><i class="fas fa-plus-circle"></i> إضافة منتج جديد</h2>
+                <form id="addProductForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>اسم المنتج</label>
+                            <input type="text" id="productName" placeholder="مثال: iPhone 15 Pro" required>
+                        </div>
+                        <div class="form-group">
+                            <label>السعر (د.أ)</label>
+                            <input type="number" id="productPrice" placeholder="مثال: 899" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>القسم</label>
+                            <select id="productCategory" required>
+                                <option value="">اختر القسم</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>صورة المنتج</label>
+                            <div class="image-upload-group">
+                                <input type="file" id="productImageFile" accept="image/*" onchange="previewProductImage(this)">
+                                <label for="productImageFile" class="btn-upload">
+                                    <i class="fas fa-cloud-upload-alt"></i> اختر صورة
+                                </label>
+                                <span id="imageFileName">لم يتم اختيار صورة</span>
+                            </div>
+                            <img id="productImagePreview" class="image-preview" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>وصف المنتج</label>
+                        <textarea id="productDescription" rows="3" placeholder="وصف مختصر عن المنتج..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="productFeatured">
+                                منتج مميز
+                            </label>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="productActive" checked>
+                                نشط
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-plus"></i> إضافة المنتج
+                    </button>
+                </form>
+            </div>
+
+            <!-- - Better products table -->
+            <div class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-boxes-stacked"></i> المنتجات الحالية (<span id="productsCount">0</span>)</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchProducts" placeholder="بحث عن منتج..." oninput="searchProducts()">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>الصورة</th>
+                                <th>اسم المنتج</th>
+                                <th>القسم</th>
+                                <th>السعر</th>
+                                <th>المشاهدات</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTable">
+                            <tr>
+                                <td colspan="8" class="loading">
+                                    <i class="fas fa-spinner fa-spin"></i> جاري التحميل...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div id="editProductModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeEditModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2><i class="fas fa-edit"></i> تعديل المنتج</h2>
+            <form id="editProductForm" class="admin-form">
+                <input type="hidden" id="editProductId">
+                <div class="form-group">
+                    <label>اسم المنتج</label>
+                    <input type="text" id="editProductName" required>
+                </div>
+                <div class="form-group">
+                    <label>السعر (د.أ)</label>
+                    <input type="number" id="editProductPrice" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>القسم</label>
+                    <select id="editProductCategory" required></select>
+                </div>
+                <div class="form-group">
+                    <label>صورة المنتج</label>
+                    <div class="image-upload-group">
+                        <input type="file" id="editProductImageFile" accept="image/*" onchange="previewEditImage(this)">
+                        <label for="editProductImageFile" class="btn-upload">
+                            <i class="fas fa-cloud-upload-alt"></i> تغيير الصورة
+                        </label>
+                    </div>
+                    <img id="editProductImagePreview" class="image-preview" style="display: none;">
+                </div>
+                <div class="form-group">
+                    <label>وصف المنتج</label>
+                    <textarea id="editProductDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="editProductFeatured">
+                        منتج مميز
+                    </label>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save"></i> حفظ التغييرات
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="products.js"></script>
+</body>
+</html>

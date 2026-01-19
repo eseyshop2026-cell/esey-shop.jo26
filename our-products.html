@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منتجاتنا - esey shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Updated header with icons -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <!-- Updated logo path -->
+                        <img src="public\images\img.jpg" alt="esey shop">
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                    <a href="our-products.html" class="nav-link active">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>منتجاتنا</span>
+                    </a>
+                    <a href="free-market.html" class="nav-link">
+                        <i class="fas fa-store"></i>
+                        <span>السوق الحر</span>
+                    </a>
+                    <a href="partners.html" class="nav-link">
+                        <i class="fas fa-handshake"></i>
+                        <span>الشركات</span>
+                    </a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-icon" onclick="toggleSearch()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <a href="cart.html" class="btn-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                    <a href="profile.html" class="btn-icon" id="profileBtn">
+                        <i class="fas fa-user"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-container">
+                <input type="text" id="globalSearch" placeholder="ابحث عن أي منتج...">
+                <div class="search-filters">
+                    <select id="searchCategory">
+                        <option value="">جميع الأقسام</option>
+                    </select>
+                    <select id="searchSource">
+                        <option value="all">الكل</option>
+                        <option value="our">منتجاتنا</option>
+                        <option value="market">السوق الحر</option>
+                    </select>
+                    <input type="number" id="minPrice" placeholder="السعر من">
+                    <input type="number" id="maxPrice" placeholder="السعر إلى">
+                    <button class="btn-primary" onclick="performSearch()">بحث</button>
+                </div>
+                <button class="close-search" onclick="toggleSearch()">✕</button>
+            </div>
+            <div id="searchResults"></div>
+        </div>
+    </header>
+
+    <!-- Enhanced page header -->
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-shopping-bag"></i> منتجاتنا</h1>
+            <p>تصفح مجموعتنا المتنوعة من المنتجات عالية الجودة بأفضل الأسعار</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Improved filters section with icons -->
+        <div class="filters-section">
+            <div class="filter-group">
+                <label><i class="fas fa-th-large"></i> القسم:</label>
+                <select id="categoryFilter" onchange="applyFilters()">
+                    <option value="">جميع الأقسام</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-dollar-sign"></i> السعر من:</label>
+                <input type="number" id="minPriceFilter" onchange="applyFilters()" placeholder="0">
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-dollar-sign"></i> السعر إلى:</label>
+                <input type="number" id="maxPriceFilter" onchange="applyFilters()" placeholder="∞">
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-sort"></i> الترتيب:</label>
+                <select id="sortFilter" onchange="applyFilters()">
+                    <option value="newest">الأحدث</option>
+                    <option value="price-low">السعر: من الأقل للأعلى</option>
+                    <option value="price-high">السعر: من الأعلى للأقل</option>
+                    <option value="popular">الأكثر مشاهدة</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Products loaded by JS -->
+        </div>
+        
+        <!-- Added empty state -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <i class="fas fa-box-open"></i>
+            <h3>لا توجد منتجات حالياً</h3>
+            <p>نحن نعمل على إضافة المزيد من المنتجات قريباً</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <!-- Updated footer logo path -->
+                    <img src="public\images\img.jpg" alt="esey shop" class="footer-logo">
+                    <p>متجرك الإلكتروني الأول في الأردن</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <a href="our-products.html"><i class="fas fa-angle-left"></i> منتجاتنا</a>
+                    <a href="free-market.html"><i class="fas fa-angle-left"></i> السوق الحر</a>
+                    <a href="partners.html"><i class="fas fa-angle-left"></i> الشركات</a>
+                </div>
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <p><i class="fas fa-envelope"></i> info@eseyshop.jo</p>
+                    <p><i class="fas fa-phone"></i> +962 XX XXX XXXX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 esey shop - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/our-products.js"></script>
+</body>
+</html>

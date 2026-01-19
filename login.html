@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - esey shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="public/images/img.jpg">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="index.html" class="auth-logo">
+                    <img src="public/images/img.jpg" alt="esey shop">
+                </a>
+                <h2 data-lang-ar="مرحباً بعودتك" data-lang-en="Welcome Back">مرحباً بعودتك</h2>
+                <p data-lang-ar="سجل الدخول للمتابعة" data-lang-en="Login to continue">سجل الدخول للمتابعة</p>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-envelope"></i>
+                        <span data-lang-ar="البريد الإلكتروني" data-lang-en="Email">البريد الإلكتروني</span>
+                    </label>
+                    <input type="email" id="loginEmail" required placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-lock"></i>
+                        <span data-lang-ar="كلمة المرور" data-lang-en="Password">كلمة المرور</span>
+                    </label>
+                    <div class="password-input">
+                        <input type="password" id="loginPassword" required placeholder="أدخل كلمة المرور">
+                        <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="loginError" class="error-message" style="display: none;"></div>
+                
+                <button type="submit" class="btn-auth">
+                    <span data-lang-ar="تسجيل الدخول" data-lang-en="Login">تسجيل الدخول</span>
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </form>
+
+            <!-- إزالة رابط إنشاء حساب جديد للـ Admin -->
+        </div>
+
+        <div class="auth-background">
+            <div class="auth-bg-shape shape-1"></div>
+            <div class="auth-bg-shape shape-2"></div>
+            <div class="auth-bg-shape shape-3"></div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

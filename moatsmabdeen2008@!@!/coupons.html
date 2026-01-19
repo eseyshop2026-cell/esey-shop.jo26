@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة كوبونات الخصم - Admin</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <img src="../public/images/img.jpg" alt="esey shop">
+            </div>
+            <nav class="admin-nav">
+                <a href="dashboard.html"><i class="fas fa-chart-pie"></i> لوحة التحكم</a>
+                <a href="products.html"><i class="fas fa-box-open"></i> المنتجات</a>
+                <a href="categories.html"><i class="fas fa-layer-group"></i> الأقسام</a>
+                <a href="partners.html"><i class="fas fa-building"></i> الشركات</a>
+                <a href="users.html"><i class="fas fa-users"></i> المستخدمين</a>
+                <a href="user-products.html"><i class="fas fa-store"></i> منتجات المستخدمين</a>
+                <a href="coupons.html" class="active"><i class="fas fa-ticket"></i> الكوبونات</a>
+                <a href="../index.html"><i class="fas fa-arrow-right-from-bracket"></i> العودة للموقع</a>
+            </nav>
+        </aside>
+        
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1><i class="fas fa-ticket"></i> إدارة كوبونات الخصم</h1>
+                <button class="btn-primary" onclick="openAddCouponModal()">
+                    <i class="fas fa-plus"></i> إضافة كوبون جديد
+                </button>
+            </header>
+            
+            <!-- - Stats cards for coupons -->
+            <div class="stats-grid stats-small">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-tags"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalCoupons">0</h3>
+                        <p>إجمالي الكوبونات</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-check-double"></i></div>
+                    <div class="stat-info">
+                        <h3 id="activeCoupons">0</h3>
+                        <p>الكوبونات النشطة</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- - Better coupons table -->
+            <div class="admin-section">
+                <h2><i class="fas fa-percent"></i> الكوبونات الحالية</h2>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>الكود</th>
+                                <th>نسبة الخصم</th>
+                                <th>مبلغ الخصم</th>
+                                <th>الاستخدامات</th>
+                                <th>تاريخ الانتهاء</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="couponsTable">
+                            <tr>
+                                <td colspan="7" class="loading">
+                                    <i class="fas fa-spinner fa-spin"></i> جاري التحميل...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Coupon Modal -->
+    <div id="addCouponModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAddCouponModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h2><i class="fas fa-plus-circle"></i> إضافة كوبون خصم جديد</h2>
+
+            <form id="addCouponForm" class="admin-form">
+                <div class="form-group">
+                    <label>كود الخصم</label>
+                    <input type="text" id="couponCode" required placeholder="مثال: SUMMER2026">
+                </div>
+
+                <div class="form-group">
+                    <label>نوع الخصم</label>
+                    <select id="discountType" onchange="toggleDiscountType()">
+                        <option value="percentage">نسبة مئوية</option>
+                        <option value="amount">مبلغ ثابت</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="percentageGroup">
+                    <label>نسبة الخصم (%)</label>
+                    <input type="number" id="discountPercentage" min="1" max="100" placeholder="مثال: 20">
+                </div>
+
+                <div class="form-group" id="amountGroup" style="display: none;">
+                    <label>مبلغ الخصم (د.أ)</label>
+                    <input type="number" id="discountAmount" min="0" step="0.01" placeholder="مثال: 10">
+                </div>
+
+                <div class="form-group">
+                    <label>الحد الأقصى للاستخدامات (اتركه فارغاً لعدد غير محدود)</label>
+                    <input type="number" id="maxUses" min="1" placeholder="مثال: 100">
+                </div>
+
+                <div class="form-group">
+                    <label>تاريخ الانتهاء</label>
+                    <input type="datetime-local" id="expiresAt">
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-plus"></i> إضافة الكوبون
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="coupons.js"></script>
+</body>
+</html>

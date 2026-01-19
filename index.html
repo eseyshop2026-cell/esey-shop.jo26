@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>esey shop - متجرك الإلكتروني الأول في الأردن</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Updated favicon to new logo path -->
+    <link rel="icon" href="public\images\img.jpg">
+</head>
+<body>
+    <!-- Modern Navbar with gradient and glassmorphism -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="index.html" class="logo">
+                    <!-- Updated logo path -->
+                    <img src="public\images\img.jpg" alt="esey shop">
+                </a>
+                
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link active">
+                        <i class="fas fa-home"></i>
+                        <span data-lang-ar="الرئيسية" data-lang-en="Home">الرئيسية</span>
+                    </a>
+                    <a href="our-products.html" class="nav-link">
+                        <i class="fas fa-box"></i>
+                        <span data-lang-ar="منتجاتنا" data-lang-en="Our Products">منتجاتنا</span>
+                    </a>
+                    <a href="free-market.html" class="nav-link">
+                        <i class="fas fa-store"></i>
+                        <span data-lang-ar="السوق الحر" data-lang-en="Market">السوق الحر</span>
+                    </a>
+                    <a href="add-product.html" class="nav-link">
+                        <i class="fas fa-plus-circle"></i>
+                        <span data-lang-ar="أضف منتج" data-lang-en="Add Product">أضف منتج</span>
+                    </a>
+                 <a href="partners.html" class="nav-link">
+                        <i class="fas fa-handshake"></i>
+                        <span>الشركات</span>
+                </div>
+
+                <div class="nav-actions">
+                    <div class="language-toggle">
+                        <button onclick="switchLanguage('ar')" class="lang-btn active" id="langAr">ع</button>
+                        <button onclick="switchLanguage('en')" class="lang-btn" id="langEn">EN</button>
+                    </div>
+                    
+                    <a href="cart.html" class="nav-icon cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                    
+                    <div class="user-menu" id="userMenu">
+                        <button class="nav-icon" id="userMenuBtn">
+                            <i class="fas fa-user-circle"></i>
+                        </button>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="profile.html"><i class="fas fa-user"></i> <span data-lang-ar="الملف الشخصي" data-lang-en="Profile">الملف الشخصي</span></a>
+                            <a href="cart.html"><i class="fas fa-shopping-cart"></i> <span data-lang-ar="سلة التسوق" data-lang-en="Cart">سلة التسوق</span></a>
+                            <a href="orders.html"><i class="fas fa-box"></i> <span data-lang-ar="طلباتي" data-lang-en="My Orders">طلباتي</span></a>
+                            <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span data-lang-ar="تسجيل الخروج" data-lang-en="Logout">تسجيل الخروج</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Modern Hero Section -->
+    <section class="hero-modern">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content-modern">
+                <h1 class="hero-title-modern" data-lang-ar="اكتشف تجربة تسوق فريدة" data-lang-en="Discover Unique Shopping">
+                    اكتشف تجربة تسوق فريدة
+                </h1>
+                <p class="hero-subtitle-modern" data-lang-ar="آلاف المنتجات بأفضل الأسعار وتوصيل سريع لكل الأردن" data-lang-en="Thousands of products at best prices">
+                    آلاف المنتجات بأفضل الأسعار وتوصيل سريع لكل الأردن
+                </p>
+                
+                <div class="hero-search-modern">
+                    <input type="text" id="heroSearch" placeholder="ابحث عن أي منتج..." onkeyup="handleHeroSearch(event)">
+                    <button onclick="performHeroSearch()">
+                        <i class="fas fa-search"></i>
+                        <span data-lang-ar="بحث" data-lang-en="Search">بحث</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section with Icons -->
+    <section class="categories-modern">
+        <div class="container">
+            <div class="section-title-modern">
+                <h2 data-lang-ar="تسوق حسب القسم" data-lang-en="Shop by Category">تسوق حسب القسم</h2>
+                <p data-lang-ar="اختر من بين مئات الأقسام" data-lang-en="Choose from hundreds of categories">اختر من بين مئات الأقسام</p>
+            </div>
+            <div class="categories-grid-modern" id="categoriesGrid">
+                <!-- Categories loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-modern">
+        <div class="container">
+            <div class="section-title-modern">
+                <h2 data-lang-ar="منتجات مميزة" data-lang-en="Featured Products">منتجات مميزة</h2>
+                <p data-lang-ar="أفضل المنتجات المختارة لك" data-lang-en="Best selected products">أفضل المنتجات المختارة لك</p>
+            </div>
+            <div class="products-grid-modern" id="featuredProducts">
+                <!-- Featured products loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-modern">
+        <div class="container">
+            <div class="cta-content-modern">
+                <i class="fas fa-tags"></i>
+                <h2 data-lang-ar="احصل على خصم حتى 50%" data-lang-en="Get up to 50% OFF">احصل على خصم حتى 50%</h2>
+                <p data-lang-ar="استخدم كود الخصم عند الشراء" data-lang-en="Use coupon code at checkout">استخدم كود الخصم عند الشراء</p>
+                <a href="our-products.html" class="btn-cta-modern">
+                    <span data-lang-ar="تسوق الآن" data-lang-en="Shop Now">تسوق الآن</span>
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modern Footer -->
+    <footer class="footer-modern">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <!-- Updated footer logo path -->
+                    <img src="public\images\img.jpg" alt="esey shop" class="footer-logo">
+                    <p data-lang-ar="متجرك الإلكتروني الأول في الأردن" data-lang-en="Your first online store in Jordan">متجرك الإلكتروني الأول في الأردن</p>
+                    <div class="social-links-modern">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 data-lang-ar="روابط سريعة" data-lang-en="Quick Links">روابط سريعة</h4>
+                    <a href="our-products.html" data-lang-ar="منتجاتنا" data-lang-en="Our Products">منتجاتنا</a>
+                    <a href="free-market.html" data-lang-ar="السوق الحر" data-lang-en="Free Market">السوق الحر</a>
+                    <a href="add-product.html" data-lang-ar="أضف منتج" data-lang-en="Add Product">أضف منتج</a>
+                </div>
+                <div class="footer-col">
+                    <h4 data-lang-ar="تواصل معنا" data-lang-en="Contact">تواصل معنا</h4>
+                    <p><i class="fas fa-envelope"></i> info@eseyshop.jo</p>
+                    <p><i class="fas fa-phone"></i> +962 XX XXX XXXX</p>
+                    <p><i class="fas fa-map-marker-alt"></i> <span data-lang-ar="عمان، الأردن" data-lang-en="Amman, Jordan">عمان، الأردن</span></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 esey shop. <span data-lang-ar="جميع الحقوق محفوظة" data-lang-en="All rights reserved">جميع الحقوق محفوظة</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

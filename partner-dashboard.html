@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الشريك - esey shop</title>
+    <link rel="stylesheet" href="moatsmabdeen2008@!@!/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="public/images/img.jpg">
+</head>
+<body>
+    <!-- Login Screen (shown if not logged in) -->
+    <div id="loginScreen" class="partner-login-screen">
+        <div class="login-card">
+            <div class="login-header">
+                <img src="public/images/img.jpg" alt="esey shop" class="login-logo">
+                <h1>لوحة تحكم الشريك</h1>
+                <p>سجل دخولك لإدارة منتجاتك</p>
+            </div>
+            <form id="partnerLoginForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> اسم المستخدم</label>
+                    <input type="text" id="loginUsername" placeholder="أدخل اسم المستخدم" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> كلمة السر</label>
+                    <input type="password" id="loginPassword" placeholder="أدخل كلمة السر" required>
+                </div>
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+                <p id="loginError" class="login-error"></p>
+            </form>
+            <a href="index.html" class="back-to-home">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </a>
+        </div>
+    </div>
+
+    <!-- Dashboard (shown after login) -->
+    <div id="dashboardScreen" class="partner-dashboard" style="display: none;">
+        <header class="partner-dashboard-header">
+            <div class="header-content">
+                <div class="brand">
+                    <img src="public/images/img.jpg" alt="esey shop" class="header-logo">
+                    <span>لوحة تحكم الشريك</span>
+                </div>
+                <div class="header-actions">
+                    <a href="partner-store.html" id="viewStoreLink" class="btn-view-store" target="_blank">
+                        <i class="fas fa-store"></i> عرض متجري
+                    </a>
+                    <button class="btn-logout-partner" onclick="logoutPartner()">
+                        <i class="fas fa-sign-out-alt"></i> خروج
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="partner-main">
+            <!-- Partner Welcome Section -->
+            <div class="partner-welcome" id="partnerWelcome">
+                <div class="welcome-info">
+                    <img id="partnerLogo" src="/placeholder.svg" alt="Logo" class="welcome-logo">
+                    <div>
+                        <h1>مرحباً، <span id="partnerName">اسم الشركة</span></h1>
+                        <p>إدارة منتجاتك ومتجرك من هنا</p>
+                    </div>
+                </div>
+                <div class="welcome-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalProducts">0</span>
+                        <span class="stat-label">منتج</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalViews">0</span>
+                        <span class="stat-label">مشاهدة</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Product Section -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-plus-circle"></i> إضافة منتج جديد</h2>
+                </div>
+                <form id="addProductForm" class="product-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>اسم المنتج</label>
+                            <input type="text" id="productName" placeholder="مثال: هاتف iPhone 15" required>
+                        </div>
+                        <div class="form-group">
+                            <label>السعر (د.أ)</label>
+                            <input type="number" id="productPrice" placeholder="مثال: 899" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>القسم</label>
+                            <select id="productCategory" required>
+                                <option value="">اختر القسم</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>صورة المنتج</label>
+                            <div class="image-upload-group">
+                                <input type="file" id="productImageFile" accept="image/*" onchange="previewProductImage(this)">
+                                <label for="productImageFile" class="btn-upload">
+                                    <i class="fas fa-cloud-upload-alt"></i> اختر صورة
+                                </label>
+                                <span id="imageFileName">لم يتم اختيار صورة</span>
+                            </div>
+                            <img id="productImagePreview" class="image-preview" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>وصف المنتج</label>
+                        <textarea id="productDescription" rows="3" placeholder="وصف مفصل عن المنتج..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-plus"></i> إضافة المنتج
+                    </button>
+                </form>
+            </div>
+
+            <!-- My Products Section -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-boxes-stacked"></i> منتجاتي (<span id="productsCount">0</span>)</h2>
+                </div>
+                <div class="products-grid" id="myProductsGrid">
+                    <div class="loading-state">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>جاري تحميل المنتجات...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Store Settings Section -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-cog"></i> إعدادات المتجر</h2>
+                </div>
+                <form id="storeSettingsForm" class="settings-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>رقم الهاتف</label>
+                            <input type="tel" id="settingsPhone" placeholder="+962 XX XXX XXXX">
+                        </div>
+                        <div class="form-group">
+                            <label>رقم الواتساب</label>
+                            <input type="tel" id="settingsWhatsapp" placeholder="962XXXXXXXXX">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>رابط فيسبوك</label>
+                            <input type="url" id="settingsFacebook" placeholder="https://facebook.com/...">
+                        </div>
+                        <div class="form-group">
+                            <label>رابط إنستجرام</label>
+                            <input type="url" id="settingsInstagram" placeholder="https://instagram.com/...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>وصف المتجر</label>
+                        <textarea id="settingsDescription" rows="3" placeholder="وصف يظهر في صفحة متجرك..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-save"></i> حفظ الإعدادات
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div id="editProductModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeEditModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2><i class="fas fa-edit"></i> تعديل المنتج</h2>
+            <form id="editProductForm">
+                <input type="hidden" id="editProductId">
+                <div class="form-group">
+                    <label>اسم المنتج</label>
+                    <input type="text" id="editProductName" required>
+                </div>
+                <div class="form-group">
+                    <label>السعر (د.أ)</label>
+                    <input type="number" id="editProductPrice" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>القسم</label>
+                    <select id="editProductCategory" required></select>
+                </div>
+                <div class="form-group">
+                    <label>صورة جديدة (اختياري)</label>
+                    <div class="image-upload-group">
+                        <input type="file" id="editProductImageFile" accept="image/*" onchange="previewEditImage(this)">
+                        <label for="editProductImageFile" class="btn-upload">
+                            <i class="fas fa-cloud-upload-alt"></i> اختر صورة
+                        </label>
+                    </div>
+                    <img id="editImagePreview" class="image-preview" style="display: none;">
+                </div>
+                <div class="form-group">
+                    <label>وصف المنتج</label>
+                    <textarea id="editProductDescription" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save"></i> حفظ التغييرات
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/partner-dashboard.js"></script>
+</body>
+</html>
